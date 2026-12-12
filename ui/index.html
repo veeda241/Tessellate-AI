@@ -16,7 +16,7 @@
         <p>F1 Counterfactual Pit Strategy Evaluator</p>
       </div>
     </div>
-    <div id="conn" class="conn">
+    <div id="conn" role="status" class="conn">
       <span class="dot"></span><span id="conn-text">connecting…</span>
     </div>
   </header>
@@ -86,7 +86,7 @@
 
         <div class="card result-card">
           <h2>Counterfactual Verdict</h2>
-          <div id="verdict" class="verdict idle">Awaiting evaluation…</div>
+          <div id="verdict" role="status" aria-atomic="true" class="verdict idle">Awaiting evaluation…</div>
           <div class="proj-row">
             <div class="proj box">
               <span class="plabel">BOX NOW</span>
