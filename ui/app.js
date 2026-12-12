@@ -49,6 +49,12 @@ async function loadTracks() {
 
 /* ── Manual evaluation ── */
 $("evaluate").addEventListener("click", async () => {
+  for (const id of ["f-laps", "f-pos", "f-age", "f-gapA", "f-gapB", "f-pace"]) {
+    const field = $(id);
+    field.required = true;
+    if (!field.reportValidity()) return;
+  }
+
   const payload = {
     track_name: $("f-track").value,
     laps_remaining: +$("f-laps").value,
