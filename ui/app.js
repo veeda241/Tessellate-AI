@@ -196,9 +196,17 @@ function renderTable(rows) {
 function tickClock() { $("foot-clock").textContent = new Date().toLocaleTimeString(); }
 
 /* ── Boot ── */
-loadHealth();
+async function refreshLoop(refresh, delay) {
+  try {
+    await refresh();
+  } catch (error) {
+    console.warn("Refresh failed", error);
+  } finally {
+    setTimeout(() => refreshLoop(refresh, delay), delay);
+  }
+}
+
+refreshLoop(loadHealth, 10000);
 loadTracks();
-pollLive();
-setInterval(pollLive, 1500);
-setInterval(loadHealth, 10000);
+refreshLoop(pollLive, 1500);
 setInterval(tickClock, 1000); tickClock();
