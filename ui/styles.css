@@ -162,3 +162,8 @@ canvas { width: 100%; height: auto; display: block; margin: 8px 0 14px; }
 .call-stay { color: var(--green-soft); font-weight: 700; }
 
 footer { display: flex; justify-content: space-between; padding: 14px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; background: var(--bg2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+  *, *::before, *::after { transition: none !important; }
+}
