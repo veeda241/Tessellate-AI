@@ -1,0 +1,18 @@
+# The inference image downloads its weights during the build.
+**
+!Dockerfile
+!requirements-api.txt
+!core/
+!core/**
+!api/
+!api/**
+!ui/
+!ui/**
+!data/
+!data/track_constants.json
+!data/fixtures/
+!data/fixtures/**
+!fetch_space_weights.py
+!docker-entrypoint.sh
+**/__pycache__/
+**/*.pyc
